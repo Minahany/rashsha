@@ -1,37 +1,37 @@
 /* بيانات النبتة والأصيص والتربة والمدن — كل حاجة في مكان واحد */
 
 const PLANTS = [
-  { id: "cactus",      ar: "صبار",          en: "Cactus",        kc: 0.28, glyph: "i-p-cactus",    noteAr: "عطشه طويل، ومياه زيادة بتقتله", noteEn: "Very drought tolerant, hates wet feet" },
-  { id: "succulent",   ar: "سوكولنت",       en: "Succulent",     kc: 0.36, glyph: "i-p-succulent", noteAr: "بيخزّن مياه في أوراقه",          noteEn: "Stores water in its leaves" },
-  { id: "pothos",      ar: "بوتس",          en: "Pothos",        kc: 0.75, glyph: "i-p-foliage",   noteAr: "بيتحمل الإهمال شوية",            noteEn: "Forgiving, but likes a drink" },
-  { id: "monstera",    ar: "مونستيرا",      en: "Monstera",      kc: 0.82, glyph: "i-p-foliage",   noteAr: "أوراق كبيرة، بخر أعلى",          noteEn: "Big leaves, higher evaporation" },
-  { id: "mint",        ar: "نعناع",         en: "Mint",          kc: 0.95, glyph: "i-p-herb",      noteAr: "عايز مياه بانتظام",              noteEn: "Wants a steady supply" },
-  { id: "basil",       ar: "ريحان",         en: "Basil",         kc: 1.0,  glyph: "i-p-herb",      noteAr: "بيتعب بسرعة من العطش",           noteEn: "Wilts fast when dry" },
-  { id: "rosemary",    ar: "روزماري",       en: "Rosemary",      kc: 0.55, glyph: "i-p-herb",      noteAr: "متوسط، وبيحب تصريف كويس",        noteEn: "Moderate, needs drainage" },
-  { id: "lavender",    ar: "لافندر",        en: "Lavender",      kc: 0.5,  glyph: "i-p-herb",      noteAr: "بيتحمل الجفاف",                  noteEn: "Handles dry spells well" },
-  { id: "tomato",      ar: "طماطم كرزية",   en: "Cherry tomato", kc: 1.08, glyph: "i-p-fruit",     noteAr: "أعلى استهلاك في القايمة",        noteEn: "The thirstiest on the list" },
-  { id: "chilli",      ar: "فلفل حار",      en: "Chilli",        kc: 1.0,  glyph: "i-p-fruit",     noteAr: "مياه بانتظام من غير غرق",        noteEn: "Steady water, never soaked" },
-  { id: "rose",        ar: "ورد",           en: "Rose",          kc: 1.0,  glyph: "i-p-flower",    noteAr: "محتاج مياه في موسم التزهير",     noteEn: "Thirsty while flowering" },
+  { id: "cactus",      ar: "صبار",          en: "Cactus",        kc: 0.28, glyph: "i-p-cactus",    noteAr: "يتحمّل العطش، وزيادة المياه تضرّه", noteEn: "Very drought tolerant, hates wet feet" },
+  { id: "succulent",   ar: "سوكولنت",       en: "Succulent",     kc: 0.36, glyph: "i-p-succulent", noteAr: "يخزّن المياه في أوراقه",          noteEn: "Stores water in its leaves" },
+  { id: "pothos",      ar: "بوتس",          en: "Pothos",        kc: 0.75, glyph: "i-p-foliage",   noteAr: "يتحمّل الإهمال نسبيًا",            noteEn: "Forgiving, but likes a drink" },
+  { id: "monstera",    ar: "مونستيرا",      en: "Monstera",      kc: 0.82, glyph: "i-p-foliage",   noteAr: "أوراق كبيرة، وتبخّر أعلى",          noteEn: "Big leaves, higher evaporation" },
+  { id: "mint",        ar: "نعناع",         en: "Mint",          kc: 0.95, glyph: "i-p-herb",      noteAr: "يحتاج مياهًا بانتظام",              noteEn: "Wants a steady supply" },
+  { id: "basil",       ar: "ريحان",         en: "Basil",         kc: 1.0,  glyph: "i-p-herb",      noteAr: "يتأثر سريعًا بالعطش",           noteEn: "Wilts fast when dry" },
+  { id: "rosemary",    ar: "روزماري",       en: "Rosemary",      kc: 0.55, glyph: "i-p-herb",      noteAr: "متوسط، ويحتاج تصريفًا جيدًا",        noteEn: "Moderate, needs drainage" },
+  { id: "lavender",    ar: "لافندر",        en: "Lavender",      kc: 0.5,  glyph: "i-p-herb",      noteAr: "يتحمّل الجفاف",                  noteEn: "Handles dry spells well" },
+  { id: "tomato",      ar: "طماطم كرزية",   en: "Cherry tomato", kc: 1.08, glyph: "i-p-fruit",     noteAr: "الأعلى استهلاكًا في القائمة",        noteEn: "The thirstiest on the list" },
+  { id: "chilli",      ar: "فلفل حار",      en: "Chilli",        kc: 1.0,  glyph: "i-p-fruit",     noteAr: "مياه بانتظام دون إغراق",        noteEn: "Steady water, never soaked" },
+  { id: "rose",        ar: "ورد",           en: "Rose",          kc: 1.0,  glyph: "i-p-flower",    noteAr: "يحتاج مياهًا في موسم التزهير",     noteEn: "Thirsty while flowering" },
   { id: "jasmine",     ar: "ياسمين",        en: "Jasmine",       kc: 0.9,  glyph: "i-p-flower",    noteAr: "شمس كاملة ومياه معتدلة",         noteEn: "Full sun, moderate water" }
 ];
 
 const POTS = [
   { id: "s",  litres: 2,  ar: "صغير",  en: "Small",  noteAr: "2 لتر · نبات مكتب",  noteEn: "2 L · desk plant" },
   { id: "m",  litres: 5,  ar: "متوسط", en: "Medium", noteAr: "5 لتر · الأكثر شيوعًا", noteEn: "5 L · the usual" },
-  { id: "l",  litres: 12, ar: "كبير",  en: "Large",  noteAr: "12 لتر · بلكونة",     noteEn: "12 L · balcony" },
+  { id: "l",  litres: 12, ar: "كبير",  en: "Large",  noteAr: "12 لتر · شرفة",     noteEn: "12 L · balcony" },
   { id: "xl", litres: 25, ar: "ضخم",   en: "Extra large", noteAr: "25 لتر · تراس", noteEn: "25 L · terrace" }
 ];
 
 const SOILS = [
   { id: "loam",    awc: 0.18, ar: "تربة متوازنة", en: "Loam",        noteAr: "18% مياه متاحة", noteEn: "18% available water" },
-  { id: "clay",    awc: 0.24, ar: "تربة طينية",   en: "Clay",        noteAr: "24% · بتحتفظ أكتر", noteEn: "24% · holds the most" },
-  { id: "sandy",   awc: 0.10, ar: "تربة رملية",   en: "Sandy",       noteAr: "10% · بتنفد بسرعة", noteEn: "10% · drains fast" },
+  { id: "clay",    awc: 0.24, ar: "تربة طينية",   en: "Clay",        noteAr: "24% · تحتفظ أكثر", noteEn: "24% · holds the most" },
+  { id: "sandy",   awc: 0.10, ar: "تربة رملية",   en: "Sandy",       noteAr: "10% · تنفد سريعًا", noteEn: "10% · drains fast" },
   { id: "cactus",  awc: 0.07, ar: "خلطة صبار",    en: "Cactus mix",  noteAr: "7% · تصريف عالي", noteEn: "7% · sharp drainage" }
 ];
 
 const PLACES = [
-  { id: "indoor",  factor: 0.65, ar: "جوه البيت",  en: "Indoors",  glyph: "i-indoor",  noteAr: "شمس غير مباشرة، مفيش رياح", noteEn: "Indirect sun, no wind" },
-  { id: "outdoor", factor: 1.0,  ar: "بره",        en: "Outdoors", glyph: "i-outdoor", noteAr: "شمس ورياح وهوا بارد",       noteEn: "Sun, wind and cool air" }
+  { id: "indoor",  factor: 0.65, ar: "داخل البيت",  en: "Indoors",  glyph: "i-indoor",  noteAr: "شمس غير مباشرة، بلا رياح", noteEn: "Indirect sun, no wind" },
+  { id: "outdoor", factor: 1.0,  ar: "خارج البيت",        en: "Outdoors", glyph: "i-outdoor", noteAr: "شمس ورياح وهواء بارد",       noteEn: "Sun, wind and cool air" }
 ];
 
 const CITIES = [

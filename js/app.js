@@ -95,6 +95,7 @@
     buildPlaces();
     buildCities();
     buildSavingsSelects();
+    redrawPhoto();
     if (state.lastPlan) renderResults(state.lastPlan);
     renderGarden();
     updateNavCount();
@@ -123,7 +124,7 @@
     const view = ROUTES.includes(path) ? path : "home";
     state.view = view;
     $$(".view").forEach((v) => { v.hidden = v.dataset.view !== view; });
-    $$(".nav-links a").forEach((a) => a.classList.toggle("is-active", a.dataset.nav === view));
+    $$(".nav-links a, .tabbar a").forEach((a) => a.classList.toggle("is-active", a.dataset.nav === view));
     window.scrollTo(0, 0);
     requestAnimationFrame(observeReveals);
     if (view === "home") loadHero();
@@ -493,7 +494,8 @@
     return { dataUrl: out, base64: out.split(",")[1] };
   }
 
-  function photoState(html) {
+  function photoState(html, remember) {
+    if (remember) state.lastPhoto = { html, kind: remember };
     const box = $("#photoState");
     box.hidden = false;
     box.innerHTML = html;
@@ -504,6 +506,48 @@
     box.hidden = true;
     box.innerHTML = "";
     state.photoBusy = false;
+    state.lastPhoto = null;
+  }
+
+  /* يعيد رسم نتيجة الصورة بعد تغيير اللغة */
+  function redrawPhoto() {
+    const last = state.lastPhoto;
+    if (!last) return;
+    if (last.kind === "fail") {
+      photoState(`
+        <div class="ph-card ph-fail">
+          ${last.preview ? `<img class="ph-thumb" src="${last.preview}" alt="">` : ""}
+          <div class="ph-body">
+            <strong>${t("photoFailTitle")}</strong>
+            <p>${t("photoFailBody")}</p>
+          </div>
+        </div>`);
+    } else if (last.kind === "low") {
+      photoState(`
+        <div class="ph-card">
+          <img class="ph-thumb" src="${last.preview}" alt="">
+          <div class="ph-body">
+            <strong>${t("photoLowTitle")}</strong>
+            <p>${t("photoLowBody")}</p>
+          </div>
+        </div>`);
+    } else if (last.kind === "sure") {
+      const plant = plantById(last.plantId);
+      photoState(`
+        <div class="ph-card">
+          <img class="ph-thumb" src="${last.preview}" alt="">
+          <div class="ph-body">
+            <strong>${t("photoSureTitle", { plant: label(plant) })}</strong>
+            <p class="ph-conf">${t("photoConfidence", { n: confWord(last.band) })}${last.reason ? " — " + escapeHtml(last.reason) : ""}</p>
+            <div class="ph-actions">
+              <button class="btn btn-primary" type="button" data-ph-yes="${plant.id}">${t("photoSureYes")}</button>
+              <button class="btn btn-ghost" type="button" data-ph-no="1">${t("photoSureNo")}</button>
+            </div>
+          </div>
+        </div>`);
+      $("[data-ph-yes]").addEventListener("click", (e) => { selectPlant(e.currentTarget.dataset.phYes); setStep(2); resetPhotoState(); });
+      $("[data-ph-no]").addEventListener("click", resetPhotoState);
+    }
   }
 
   async function handlePhoto(file) {
@@ -530,6 +574,7 @@
       const confident = data.status === "identified" && match && data.confidence_band !== "low";
 
       if (!confident) {
+        state.lastPhoto = { kind: "low", preview };
         photoState(`
           <div class="ph-card">
             <img class="ph-thumb" src="${preview}" alt="">
@@ -542,6 +587,7 @@
         return;
       }
 
+      state.lastPhoto = { kind: "sure", preview, plantId: match.id, band: data.confidence_band, reason: data.confidence_reason };
       photoState(`
         <div class="ph-card">
           <img class="ph-thumb" src="${preview}" alt="">
@@ -561,6 +607,7 @@
       });
       $("[data-ph-no]").addEventListener("click", resetPhotoState);
     } catch (err) {
+      state.lastPhoto = { kind: "fail", preview };
       photoState(`
         <div class="ph-card ph-fail">
           ${preview ? `<img class="ph-thumb" src="${preview}" alt="">` : ""}
