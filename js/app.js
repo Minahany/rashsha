@@ -864,7 +864,7 @@
         const perDay = Model.fmt(plan.totals.meanDemand * 1000);
         const next = plan.nextWater ? dateLabel(plan.nextWater.date) : null;
         note.textContent = state.lang === "ar"
-          ? `مثال: مونستيرا في أصيص 5 لتر جوه البيت، ${label(city)}. بتاخد ${perDay} مل في اليوم، ${next ? `والسقاية الجاية حوالي ${next}` : "ومش محتاجة سقاية الأسبوع ده"}.`
+          ? `مثال: مونستيرا في أصيص 5 لتر داخل البيت، ${label(city)}. تحتاج ${perDay} مل في اليوم، ${next ? `والسقاية القادمة نحو ${next}` : "ولا تحتاج سقاية هذا الأسبوع"}.`
           : `Example: monstera in a 5 L pot, indoors, ${label(city)}. It takes ${perDay} ml a day; ${next ? `next watering around ${next}` : "no watering needed this week"}.`;
       }
     } catch (err) {

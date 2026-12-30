@@ -51,7 +51,7 @@ rain is 80% of what falls, and this is an estimate — no sensors, no direct mea
 - Plant identification from a photo goes to a Cloudflare Worker that calls a Gemini vision model
   and answers only from the site's own list of 12 plants, or says it is not sure. If the route is
   unreachable, or the model is not sure, the site says so and falls back to the list. The Worker
-  keeps nothing; the model provider may use images to improve its own service.
+  stores no images; the model provider may use images to improve its own service.
 
 ## Running it
 
@@ -72,7 +72,7 @@ js/data.js        plants, pots, soils, places, cities, model constants, API endp
 js/model.js       the water balance, the forecast fetch, number formatting
 js/i18n.js        every string, Arabic and English
 js/app.js         screens, wizard, photo step, savings, saved plants
-assets/           logo mark, favicon, self-hosted IBM Plex Sans Arabic (SIL OFL)
+assets/           logo, app icons, self-hosted IBM Plex Sans Arabic (SIL OFL)
 ```
 
 ## Credit

@@ -1,6 +1,6 @@
 /* =========================================================
    النموذج: من توقعات الطقس لخطة سقاية باللتر
-   كل الدوال نقية (بتاخد مدخلات وبترجّع نتيجة) عشان تقدر تتحقق منها
+   كل الدوال نقية: تأخذ مدخلات وتُعيد نتيجة، فيسهل التحقق منها
    ========================================================= */
 
 const Model = (() => {
@@ -29,7 +29,7 @@ const Model = (() => {
   }
 
   /* البخر المرجعي ET₀ بمعادلة Hargreaves (mm/day)
-     Ra بيتحوّل من MJ/m²/day لمكافئ مياه (× 0.408) قبل ما يدخل المعادلة */
+     يُحوَّل Ra من MJ/m²/day إلى مكافئ مياه (× 0.408) قبل أن يدخل المعادلة */
   function et0Hargreaves(tmax, tmin, latDeg, doy) {
     const tmean = (tmax + tmin) / 2;
     const range = Math.max(1, tmax - tmin);
@@ -108,7 +108,7 @@ const Model = (() => {
       });
     });
 
-    /* امتى السقاية الجاية؟ بنكمل بنفس متوسط الاستهلاك، من غير مطر */
+    /* متى السقاية القادمة؟ نكمل بنفس متوسط الاستهلاك، بلا مطر */
     const meanDemand = out.reduce((s, d) => s + d.demandL, 0) / Math.max(1, out.length);
     let nextWater = null;
     if (deficit < madLevel && meanDemand > 0) {
@@ -175,7 +175,7 @@ const Model = (() => {
     }
   }
 
-  /* تقسيم السلسلة: الـ28 يوم اللي فاتوا والـ7 الجايين */
+  /* تقسيم السلسلة: الأيام الـ28 الماضية والـ7 القادمة */
   function splitSeries(days, today = new Date()) {
     const start = new Date(today.getFullYear(), today.getMonth(), today.getDate()).getTime();
     const past = [];

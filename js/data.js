@@ -1,4 +1,4 @@
-/* بيانات النبتة والأصيص والتربة والمدن — كل حاجة في مكان واحد */
+/* بيانات النبتة والأصيص والتربة والمدن — كل شيء في مكان واحد */
 
 const PLANTS = [
   { id: "cactus",      ar: "صبار",          en: "Cactus",        kc: 0.28, glyph: "i-p-cactus",    noteAr: "يتحمّل العطش، وزيادة المياه تضرّه", noteEn: "Very drought tolerant, hates wet feet" },
@@ -63,7 +63,7 @@ const CITIES = [
   { ar: "تورونتو",     en: "Toronto",    lat: 43.6532, lon: -79.3832 }
 ];
 
-/* حالات الوضع اليدوي لو التوقعات مش متاحة */
+/* حالات الوضع اليدوي إذا لم تكن التوقعات متاحة */
 const MANUAL_WEATHER = [
   { id: "hot",  tmax: 34, tmin: 22, rh: 35, rain: 0, ar: "حار وناشف", en: "Hot and dry" },
   { id: "mild", tmax: 25, tmin: 15, rh: 55, rain: 0, ar: "معتدل",     en: "Mild" },
@@ -77,7 +77,7 @@ const FORECAST_PARAMS =
 
 /* مسار التعرّف على النبتة من صورة: عامل Cloudflare منشور ومستقل.
    POST { image, mimeType } → { status, plant, confidence_band, confidence_reason }
-   لو الخدمة مش متاحة أو مش متأكدة، الكود بيرجع للقائمة. */
+   إذا لم تكن الخدمة متاحة أو لم تكن متأكدة، يعود الكود إلى القائمة. */
 const PHOTO_ROUTE = "https://rashsha-ai.minahany.workers.dev/api/identify";
 
 /* افتراضات النموذج — ظاهرة للمستخدم */

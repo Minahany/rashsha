@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>رشّة — اعرف امتى تسقي نبتتك، وبكام</title>
-<meta name="description" content="رشّة بتحسب خطة سقي لنبتتك على ٧ أيام من توقعات الطقس الحقيقية: كل يوم تسقي ولا لأ، وكام لتر، وكام لتر مياه بتوفر على مدى ٤ أسابيع.">
+<title>رشّة — اعرف متى تسقي نبتتك، وبكم</title>
+<meta name="description" content="رشّة تحسب خطة سقاية لنبتتك على سبعة أيام من توقعات الطقس الحقيقية: هل تسقي كل يوم، وكم لترًا، وكم لترًا توفّر على مدى أربعة أسابيع.">
 <meta name="theme-color" content="#111315">
-<meta property="og:title" content="رشّة — اعرف امتى تسقي نبتتك، وبكام">
+<meta property="og:title" content="رشّة — اعرف متى تسقي نبتتك، وبكم">
 <meta property="og:description" content="خطة سقاية سبعة أيام من توقعات الطقس الحقيقية، مع الأرقام التي نحسب بها ظاهرة.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/logo-tile.png">
@@ -16,7 +16,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-arabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=12">
+<link rel="stylesheet" href="css/styles.css?v=13">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">تخطي للمحتوى</a>
@@ -103,15 +103,15 @@
         <div class="hc-head">
           <div>
             <p class="hc-city" id="homeCity">القاهرة</p>
-            <p class="hc-sub" data-i18n="hcSub">توقعات الأسبوع</p>
+            <p class="hc-sub" data-i18n="hcSub">توقعات الأسبوع · احتياج المياه يوميًا بالملّي</p>
           </div>
-          <span class="mode-chip" id="homeMode" data-mode="loading"><span data-i18n="loading">بيحمّل…</span></span>
+          <span class="mode-chip" id="homeMode" data-mode="loading"><span data-i18n="loading">جارٍ التحميل…</span></span>
         </div>
         <div class="ribbon" id="homeRibbon" aria-hidden="true"></div>
         <p class="ribbon-scale" data-i18n="ribbonScale">ارتفاع العمود نسبي لأعلى يوم في الأسبوع — القيم بالملّي في اليوم</p>
         <div class="hc-foot">
-          <div class="hc-num"><span id="homeSave">—</span><small data-i18n="hcSaveUnit">أيام سقاية الأسبوع ده</small></div>
-          <p class="hc-note" data-i18n="hcNote">مونستيرا في أصيص 5 لتر، جوه البيت.</p>
+          <div class="hc-num"><span id="homeSave">—</span><small data-i18n="hcSaveUnit">لتر تحتاجها هذا الأسبوع · مثال</small></div>
+          <p class="hc-note" data-i18n="hcNote">مونستيرا في أصيص 5 لتر، داخل البيت.</p>
         </div>
       </aside>
     </div>
@@ -121,12 +121,12 @@
         <article class="feature reveal">
           <svg class="ico feature-ico" aria-hidden="true"><use href="#i-cloud-sun"/></svg>
           <h3 data-i18n="f1t">يقرأ الطقس الحقيقي</h3>
-          <p data-i18n="f1b">حرارة ومطر ورطوبة لسبعة أيام قدام، من توقعات مفتوحة لكل مدينة.</p>
+          <p data-i18n="f1b">حرارة ومطر ورطوبة لسبعة أيام قادمة، من توقعات مفتوحة لكل مدينة.</p>
         </article>
         <article class="feature reveal">
           <svg class="ico feature-ico" aria-hidden="true"><use href="#i-chart"/></svg>
           <h3 data-i18n="f2t">حساب المياه مكشوف</h3>
-          <p data-i18n="f2b">معادلة توازن مياه بسيطة: بخر، مطر، سعة الأصيص، ونسبة استنزاف مسموح بها. كل مدخل ظاهر.</p>
+          <p data-i18n="f2b">معادلة توازن مياه بسيطة: تبخّر، ومطر، وسعة الأصيص، ونسبة استنزاف مسموح بها. كل مدخل ظاهر.</p>
         </article>
         <article class="feature reveal">
           <svg class="ico feature-ico" aria-hidden="true"><use href="#i-leaf"/></svg>
@@ -142,7 +142,7 @@
         </div>
         <div class="band-stat">
           <span class="band-num">ET₀</span>
-          <small data-i18n="bandStatNote">البخر المرجعي: بنحسبه لكل يوم ولكل مدينة، مش رقم ثابت.</small>
+          <small data-i18n="bandStatNote">التبخّر المرجعي: يُحسب لكل يوم ولكل مدينة، وليس رقمًا ثابتًا.</small>
         </div>
       </section>
     </div>
@@ -174,11 +174,11 @@
                   <svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><span data-i18n="ctaPhoto">صوّر نبتتك</span>
                 </button>
                 <span class="or" data-i18n="orWord">أو</span>
-                <span class="photo-hint" data-i18n="photoOrList">اختر من القائمة تحت</span>
+                <span class="photo-hint" data-i18n="photoOrList">اختر من القائمة أدناه</span>
               </div>
               <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
               <div class="photo-state" id="photoState" hidden></div>
-              <p class="hint" data-i18n="photoPrivacy">الصورة بتروح للموديل وبس، ومش بتتخزن عندنا ولا عند أي حد.</p>
+              <p class="hint" data-i18n="photoPrivacy">الصورة تذهب إلى خدمة التعرّف فقط، ولا نحتفظ بها. الخدمة نفسها قد تستخدم الصور لتحسين نموذجها — راجع شروطها.</p>
             </div>
 
             <div class="plant-grid" id="plantGrid"></div>
@@ -187,13 +187,13 @@
           <fieldset class="pane" data-pane="2" hidden>
             <legend class="sr" data-i18n="stepPot">الأصيص</legend>
             <div class="opt-grid" id="potGrid"></div>
-            <p class="hint" data-i18n="potHint">حجم الأصيص بيحدد قد إيه تربة تحمل مياه. كل ما الأصيص أصغر، كل ما المية بتنفد أسرع.</p>
+            <p class="hint" data-i18n="potHint">حجم الأصيص يحدد مقدار ما تحمله التربة من مياه. وكلما صغر الأصيص، نفدت المياه أسرع.</p>
           </fieldset>
 
           <fieldset class="pane" data-pane="3" hidden>
             <legend class="sr" data-i18n="stepSoil">التربة</legend>
             <div class="opt-grid" id="soilGrid"></div>
-            <p class="hint" data-i18n="soilHint">كل تربة بتحتفظ بنسبة مختلفة من حجمها. دي نسبة المياه المتاحة للنبتة، مش كل حجم الأصيص.</p>
+            <p class="hint" data-i18n="soilHint">كل تربة تحتفظ بنسبة مختلفة من حجمها. وهذه نسبة المياه المتاحة للنبتة، لا كل حجم الأصيص.</p>
           </fieldset>
 
           <fieldset class="pane" data-pane="4" hidden>
@@ -231,7 +231,7 @@
         <div class="stat-row">
           <div class="stat">
             <span class="stat-num" id="statWater">—</span>
-            <span class="stat-label" data-i18n="statWater">لتر محتاجة الأسبوع ده</span>
+            <span class="stat-label" data-i18n="statWater">لتر تحتاجها هذا الأسبوع</span>
           </div>
           <div class="stat">
             <span class="stat-num" id="statDays">—</span>
@@ -239,7 +239,7 @@
           </div>
           <div class="stat">
             <span class="stat-num" id="statNext">—</span>
-            <span class="stat-label" data-i18n="statNext">السقاية الجاية</span>
+            <span class="stat-label" data-i18n="statNext">السقاية القادمة</span>
           </div>
           <div class="stat">
             <span class="stat-num" id="statCap">—</span>
@@ -252,18 +252,18 @@
 
         <div class="res-actions">
           <button class="btn btn-primary" type="button" id="saveBtn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="savePlant">احفظ النبتة</span></button>
-          <button class="btn btn-ghost" type="button" id="restartBtn" data-i18n="restart">خطة تانية</button>
+          <button class="btn btn-ghost" type="button" id="restartBtn" data-i18n="restart">خطة أخرى</button>
         </div>
 
         <details class="math" id="mathBox">
           <summary><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span data-i18n="mathSummary">الأرقام التي نحسب بها</span></summary>
           <div class="math-inner">
             <div class="math-formulas">
-              <p><b data-i18n="mEt0">البخر المرجعي (ET₀)</b> <code>0.0023 × Ra × (Tmean + 17.8) × √(Tmax − Tmin)</code></p>
+              <p><b data-i18n="mEt0">التبخّر المرجعي (ET₀)</b> <code>0.0023 × Ra × (Tmean + 17.8) × √(Tmax − Tmin)</code></p>
               <p><b data-i18n="mCrop">احتياج النبتة اليومي</b> <code>ET₀ × Kc × Kplace × Khum</code></p>
-              <p><b data-i18n="mArea">مساحة سطح الأصيص</b> <code>π r²</code> <span data-i18n="mAreaNote">بافتراض ارتفاع ≈ قطرين</span></p>
+              <p><b data-i18n="mArea">مساحة سطح الأصيص</b> <code>π r²</code> <span data-i18n="mAreaNote">بافتراض أن الارتفاع ≈ قطرين</span></p>
               <p><b data-i18n="mCap">سعة المياه في الأصيص</b> <code>Vpot × soil fraction</code></p>
-              <p><b data-i18n="mTrig">قرار السقاية</b> <code data-i18n="mTrigF">نسقي لما الاستنزاف يعدّي 50% من السعة</code></p>
+              <p><b data-i18n="mTrig">قرار السقاية</b> <code data-i18n="mTrigF">نسقي عندما يتجاوز الاستنزاف 50% من السعة</code></p>
             </div>
             <div class="table-wrap">
               <table class="math-table" id="mathTable"></table>
@@ -280,7 +280,7 @@
     <div class="wrap">
       <header class="page-head reveal">
         <h1 data-i18n="savingsTitle">الوفّر</h1>
-        <p data-i18n="savingsLede">آخر ٢٨ يوم من الطقس الحقيقي في مدينتك: كام لتر كانت النبتة محتاجة فعلًا، وكام لتر كنت هتصب لو سقيت كل يوم.</p>
+        <p data-i18n="savingsLede">آخر 28 يومًا من الطقس الحقيقي في مدينتك: كم لترًا احتاجت النبتة فعلًا، وكم لترًا كنت ستصبّ لو سقيت كل يوم.</p>
       </header>
 
       <div class="mini-form" id="savingsForm">
@@ -328,14 +328,14 @@
           </div>
         </div>
 
-        <p class="period-note" data-i18n="svPeriod">الأرقام في الصفحة دي لآخر 28 يوم فاتوا. خطة الأسبوع في صفحة «خطة» بتتكلم عن 7 أيام من النهاردة — الفترتين مختلفتين.</p>
+        <p class="period-note" data-i18n="svPeriod">أرقام هذه الصفحة تخص آخر 28 يومًا. خطة الأسبوع في صفحة «خطة» تتحدث عن 7 أيام من اليوم، فالفترتان مختلفتان.</p>
         <p class="hundred-note" id="svHundred" hidden></p>
 
         <figure class="chart-figure">
-          <figcaption class="chart-title" data-i18n="chartTitle">٤ أسابيع: المياه المصبوبة مقابل خطة رشّة</figcaption>
+          <figcaption class="chart-title" data-i18n="chartTitle">أربعة أسابيع: المياه المصبوبة مقابل خطة رشّة</figcaption>
           <div class="chart" id="svChart"></div>
           <div class="legend">
-            <span class="lg"><i class="lg-a"></i><span data-i18n="legendBaseline">سقاية كل يوم</span></span>
+            <span class="lg"><i class="lg-a"></i><span data-i18n="legendBaseline">سقاية يومية</span></span>
             <span class="lg"><i class="lg-b"></i><span data-i18n="legendPlan">خطة رشّة</span></span>
           </div>
         </figure>
@@ -378,28 +378,28 @@
           <span class="how-num">1</span>
           <div>
             <h3 data-i18n="how1t">نجلب الطقس الحقيقي</h3>
-            <p data-i18n="how1b">سبعة أيام جاية و٢٨ يوم فاتوا: أعلى وأقل حرارة، مجموع المطر، ومتوسط الرطوبة. المصدر Open-Meteo، بيانات مفتوحة من غير مفتاح.</p>
+            <p data-i18n="how1b">سبعة أيام قادمة و28 يومًا مضت: أعلى وأقل حرارة، ومجموع المطر، ومتوسط الرطوبة. المصدر Open-Meteo، بيانات مفتوحة بلا مفتاح.</p>
           </div>
         </li>
         <li class="reveal">
           <span class="how-num">2</span>
           <div>
             <h3 data-i18n="how2t">نحوّل الطقس إلى احتياج مياه</h3>
-            <p data-i18n="how2b">معادلة Hargreaves بتحسب البخر المرجعي من الحرارة والإحداثيات، وبعدها بنضربها في معامل النبتة ومعامل المكان (جوه أو بره) ومعامل الرطوبة.</p>
+            <p data-i18n="how2b">معادلة Hargreaves تحسب التبخّر المرجعي من الحرارة والإحداثيات، ثم نضربها في معامل النبتة ومعامل المكان (داخل أو خارج) ومعامل الرطوبة.</p>
           </div>
         </li>
         <li class="reveal">
           <span class="how-num">3</span>
           <div>
             <h3 data-i18n="how3t">نحوّل الاحتياج إلى لترات</h3>
-            <p data-i18n="how3b">من حجم الأصيص بنطلع مساحة سطحه، والمليمتر على متر مربع = لتر. يعني الاحتياج بالمليمتر بيتحوّل لرقم لتر تقدر تقيسه بكوباية.</p>
+            <p data-i18n="how3b">من حجم الأصيص نحسب مساحة سطحه، والمليمتر على متر مربع يساوي لترًا. أي أن الاحتياج بالمليمتر يتحول إلى رقم باللتر يمكن قياسه بكوب.</p>
           </div>
         </li>
         <li class="reveal">
           <span class="how-num">4</span>
           <div>
             <h3 data-i18n="how4t">نرى متى تنفد التربة</h3>
-            <p data-i18n="how4b">التربة بتحتفظ بنسبة من حجمها. بنخصم كل يوم البخر ونزوّد المطر، ولما الاستنزاف يعدّي نص السعة بنسقي لحد ما نرجّعها مليانة.</p>
+            <p data-i18n="how4b">التربة تحتفظ بنسبة من حجمها. نخصم كل يوم التبخّر ونضيف المطر، وعندما يتجاوز الاستنزاف نصف السعة نسقي حتى تعود ممتلئة.</p>
           </div>
         </li>
         <li class="reveal">
@@ -413,7 +413,7 @@
           <span class="how-num">6</span>
           <div>
             <h3 data-i18n="how6t">الصورة تتعرّف على النبتة</h3>
-            <p data-i18n="how6b">لو صوّرت نبتتك، الصورة بتروح لموديل رؤية ويرجّع نوع النبتة مع درجة ثقة. لو مش متأكد، الموقع بيقول كده وبيحوّلك للقائمة — مش بيخمّن. الصورة مش بتتخزن.</p>
+            <p data-i18n="how6b">إذا صوّرت نبتتك، تذهب الصورة إلى خدمة التعرّف على النباتات، وتعيد نوع النبتة مع درجة ثقة. وإذا لم تكن الخدمة متأكدة، يقول الموقع ذلك ويحوّلك إلى القائمة — ولا يخمّن. نحن لا نحتفظ بالصورة، والخدمة قد تستخدمها لتحسين نموذجها.</p>
           </div>
         </li>
       </ol>
@@ -422,7 +422,7 @@
         <h2 data-i18n="assumeTitle">افتراضات يجب أن تعرفها</h2>
         <ul>
           <li data-i18n="a1">شكل الأصيص بافتراض أسطوانة ارتفاعها ضعف نصف قطرها.</li>
-          <li data-i18n="a2">نسبة التربة هي المياه المتاحة للنبتة، مش كل حجم الأصيص.</li>
+          <li data-i18n="a2">نسبة التربة هي المياه المتاحة للنبتة، وليست كل حجم الأصيص.</li>
           <li data-i18n="a3">نسبة الاستنزاف المسموح بها 50%، ومطر فعّال 80% من المسجّل.</li>
           <li data-i18n="a4">إذا لم يتوفر الطقس، ننتقل إلى وضع يدوي بثلاث حالات (حار / معتدل / مطر) ونعلن ذلك صراحة.</li>
           <li data-i18n="a5">النموذج ليس بديلًا عن لمس التربة بيدك — إذا كانت التربة جافة على عمق إصبع، اسقِ.</li>
@@ -471,9 +471,9 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=12"></script>
-<script src="js/data.js?v=12"></script>
-<script src="js/model.js?v=12"></script>
-<script src="js/app.js?v=12"></script>
+<script src="js/i18n.js?v=13"></script>
+<script src="js/data.js?v=13"></script>
+<script src="js/model.js?v=13"></script>
+<script src="js/app.js?v=13"></script>
 </body>
 </html>
