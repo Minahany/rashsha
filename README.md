@@ -76,5 +76,4 @@ assets/           logo mark, favicon, self-hosted IBM Plex Sans Arabic (SIL OFL)
 
 ## Credit
 
-Mina Hany — owner and developer. Built with the help of AI tools. This site is a demo of the
-idea, not a shipped product.
+Mina Hany — owner and developer. This site is a demo of the idea, not a shipped product.
