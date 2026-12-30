@@ -637,19 +637,19 @@
   function renderChart(buckets) {
     const box = $("#svChart");
     box.innerHTML = "";
-    const max = Math.max(0.001, ...buckets.flatMap((b) => [b.baselineL, b.planL]));
+    const max = Math.max(0.001, ...buckets.flatMap((b) => [b.baselineL, b.waterL]));
     buckets.forEach((b, i) => {
       const g = el("div", "chart-week");
-      const hA = Math.max(2, Math.round((b.baselineL / max) * 100));
-      const hB = Math.max(2, Math.round((b.planL / max) * 100));
+      const hA = Math.max(3, Math.round((b.baselineL / max) * 100));
+      const hB = Math.max(3, Math.round((b.waterL / max) * 100));
       g.innerHTML = `
         <div class="cw-bars">
           <div class="cw-bar cw-a" style="height:${hA}%" title="${Model.fmt(b.baselineL)} L"></div>
-          <div class="cw-bar cw-b" style="height:${hB}%" title="${Model.fmt(b.planL)} L"></div>
+          <div class="cw-bar cw-b" style="height:${hB}%" title="${Model.fmt(b.waterL)} L"></div>
         </div>
         <div class="cw-labels">
           <span>${Model.fmt(b.baselineL)}</span>
-          <span>${Model.fmt(b.planL)}</span>
+          <span>${Model.fmt(b.waterL)}</span>
         </div>
         <div class="cw-week">${t("weekLabel", { n: i + 1 })}</div>`;
       box.appendChild(g);
@@ -825,9 +825,12 @@
     const box = $("#homeRibbon");
     box.innerHTML = "";
     const names = t("dayNames");
+    const hi = Math.max(...days.map((d) => d.tmax));
+    const lo = Math.min(...days.map((d) => d.tmax));
+    const span = Math.max(3, hi - lo);
     days.forEach((d) => {
       const col = el("div", "rb-col" + (d.rain >= 1 ? " is-rain" : d.tmax >= 32 ? " is-hot" : ""));
-      const h = Math.max(14, Math.min(100, ((d.tmax - 5) / 35) * 100));
+      const h = Math.round(34 + ((d.tmax - lo) / span) * 56);
       col.innerHTML = `
         <span class="rb-val" dir="ltr">${Math.round(d.tmax)}°</span>
         <div class="rb-bar" style="height:${h}%"></div>
