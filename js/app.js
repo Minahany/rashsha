@@ -801,7 +801,7 @@
         { plant: plantById("monstera"), pot: potById("m"), soil: soilById("loam"), place: placeById("indoor"), lat: city.lat },
         forecast
       );
-      $("#homeSave").textContent = Model.fmt(plan.totals.waterL);
+      $("#homeSave").textContent = Model.fmt(plan.totals.baselineL);
       chip.dataset.mode = "live";
       chip.textContent = t("modeLive");
       renderRibbon(forecast, plan.days);
@@ -820,7 +820,7 @@
         days
       );
       renderRibbon(days, plan.days);
-      $("#homeSave").textContent = Model.fmt(plan.totals.waterL);
+      $("#homeSave").textContent = Model.fmt(plan.totals.baselineL);
       chip.dataset.mode = "manual";
       chip.textContent = t("modeManual");
     }
