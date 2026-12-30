@@ -16,7 +16,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-arabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=13">
+<link rel="stylesheet" href="css/styles.css?v=14">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">تخطي للمحتوى</a>
@@ -228,7 +228,8 @@
           <span class="mode-chip" id="resMode" data-mode="live"></span>
         </header>
 
-        <div class="stat-row">
+        <div class="zero-lead" id="zeroLead" hidden></div>
+        <div class="stat-row" id="statRow">
           <div class="stat">
             <span class="stat-num" id="statWater">—</span>
             <span class="stat-label" data-i18n="statWater">لتر تحتاجها هذا الأسبوع</span>
@@ -330,6 +331,7 @@
 
         <p class="period-note" data-i18n="svPeriod">أرقام هذه الصفحة تخص آخر 28 يومًا. خطة الأسبوع في صفحة «خطة» تتحدث عن 7 أيام من اليوم، فالفترتان مختلفتان.</p>
         <p class="hundred-note" id="svHundred" hidden></p>
+        <p class="zero-lead zero-lead-sm" id="svSmall" hidden></p>
 
         <figure class="chart-figure">
           <figcaption class="chart-title" data-i18n="chartTitle">أربعة أسابيع: المياه المصبوبة مقابل خطة رشّة</figcaption>
@@ -471,9 +473,9 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=13"></script>
-<script src="js/data.js?v=13"></script>
-<script src="js/model.js?v=13"></script>
-<script src="js/app.js?v=13"></script>
+<script src="js/i18n.js?v=14"></script>
+<script src="js/data.js?v=14"></script>
+<script src="js/model.js?v=14"></script>
+<script src="js/app.js?v=14"></script>
 </body>
 </html>

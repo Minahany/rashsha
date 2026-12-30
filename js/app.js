@@ -375,6 +375,27 @@
     $("#statNext").textContent = plan.nextWater ? dateLabel(plan.nextWater.date) : "—";
     $("#statCap").textContent = `${Model.fmt(plan.capacity)} ${state.lang === "ar" ? "لتر" : "L"}`;
 
+    /* أسبوع بلا سقاية: الحقيقة أولًا، والأرقام تبقى في السطر الصغير */
+    const zeroWeek = plan.totals.waterL === 0 || plan.totals.wateredDays === 0;
+    const row = $("#statRow");
+    if (row) row.classList.toggle("is-zero", zeroWeek);
+    const lead = $("#zeroLead");
+    if (lead) {
+      if (zeroWeek) {
+        const rainy = place.id === "outdoor" && plan.days.some((d) => (d.rain || 0) > 0);
+        const next = plan.nextWater ? dateLabel(plan.nextWater.date) : t("nextWaterNone");
+        lead.innerHTML =
+          `<strong>${t("zeroLeadTitle")}</strong>` +
+          `<span>${rainy ? t("zeroLeadRain") : t("zeroLeadCool")}</span>` +
+          `<span class="zl-next">${t("zeroLeadNext", { d: next })}</span>` +
+          `<span class="zl-num">${t("zeroLeadNum", { l: Model.fmt(plan.totals.waterL), n: plan.totals.wateredDays })}</span>`;
+        lead.hidden = false;
+      } else {
+        lead.hidden = true;
+        lead.innerHTML = "";
+      }
+    }
+
     renderDayStrip(last);
     renderMathTable(last);
     $("#results").hidden = false;
@@ -501,6 +522,32 @@
     box.innerHTML = html;
   }
 
+  /* زرّان دائمًا في طريق مسدود: صورة أخرى، أو القائمة */
+  function photoActionsHtml() {
+    return `<div class="ph-actions">
+      <button class="btn btn-primary" type="button" data-ph-list="1">${t("photoPickList")}</button>
+      <button class="btn btn-ghost" type="button" data-ph-retry="1">${t("photoRetry")}</button>
+    </div>`;
+  }
+
+  function bindPhotoActions() {
+    $$("[data-ph-list]").forEach((b) =>
+      b.addEventListener("click", () => {
+        const grid = $("#plantGrid");
+        if (!grid) return;
+        grid.scrollIntoView({ behavior: "smooth", block: "center" });
+        const first = grid.querySelector("[data-plant]");
+        if (first) first.focus({ preventScroll: true });
+      })
+    );
+    $$("[data-ph-retry]").forEach((b) =>
+      b.addEventListener("click", () => {
+        resetPhotoState();
+        $("#photoInput").click();
+      })
+    );
+  }
+
   function resetPhotoState() {
     const box = $("#photoState");
     box.hidden = true;
@@ -520,8 +567,10 @@
           <div class="ph-body">
             <strong>${t("photoFailTitle")}</strong>
             <p>${t("photoFailBody")}</p>
+            ${photoActionsHtml()}
           </div>
         </div>`);
+      bindPhotoActions();
     } else if (last.kind === "low") {
       photoState(`
         <div class="ph-card">
@@ -529,8 +578,10 @@
           <div class="ph-body">
             <strong>${t("photoLowTitle")}</strong>
             <p>${t("photoLowBody")}</p>
+            ${photoActionsHtml()}
           </div>
         </div>`);
+      bindPhotoActions();
     } else if (last.kind === "sure") {
       const plant = plantById(last.plantId);
       photoState(`
@@ -581,8 +632,10 @@
             <div class="ph-body">
               <strong>${t("photoLowTitle")}</strong>
               <p>${t("photoLowBody")}</p>
+              ${photoActionsHtml()}
             </div>
           </div>`);
+        bindPhotoActions();
         state.photoBusy = false;
         return;
       }
@@ -614,8 +667,10 @@
           <div class="ph-body">
             <strong>${t("photoFailTitle")}</strong>
             <p>${t("photoFailBody")}</p>
+            ${photoActionsHtml()}
           </div>
         </div>`);
+      bindPhotoActions();
     } finally {
       state.photoBusy = false;
     }
@@ -677,10 +732,16 @@
       renderChart(buckets);
 
       const hundred = $("#svHundred");
+      const isHundred = plan.totals.savedPct >= 99;
       if (hundred) {
-        const isHundred = plan.totals.savedPct >= 99;
         hundred.hidden = !isHundred;
         if (isHundred) hundred.textContent = t("svHundred");
+      }
+      const small = $("#svSmall");
+      if (small) {
+        const isSmall = !isHundred && plan.totals.savedPct < 10;
+        small.hidden = !isSmall;
+        if (isSmall) small.textContent = t("svSmall");
       }
       out.hidden = false;
     } catch (err) {

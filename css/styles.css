@@ -636,6 +636,25 @@ select {
   line-height: 1.2;
 }
 .stat-label { display: block; font-size: 12px; color: var(--ink-3); margin-top: 4px; }
+
+/* أسبوع بلا سقاية: النتيجة أولًا، والأرقام في سطر صغير */
+.zero-lead {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 18px 20px;
+  border: 1px solid color-mix(in srgb, var(--brand) 30%, transparent);
+  background: var(--brand-soft);
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+}
+.zero-lead strong { font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.35; }
+.zero-lead span { font-size: 14.5px; color: var(--ink-2); line-height: 1.5; }
+.zero-lead .zl-next { font-weight: 600; color: var(--ink); }
+.zero-lead .zl-num { font-size: 12.5px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.zero-lead-sm { display: block; margin: 10px 0 0; padding: 13px 16px; font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.stat-row.is-zero .stat:nth-child(1),
+.stat-row.is-zero .stat:nth-child(2) { display: none; }
 .stat-good { border-color: color-mix(in srgb, var(--brand) 40%, transparent); background: var(--brand-soft); }
 .stat-good .stat-num { color: var(--brand); }
 
@@ -904,14 +923,17 @@ html[data-theme="dark"] .toast { background: var(--brand); color: #07130d; }
   .day-strip {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 45%;
+    grid-auto-columns: 68%;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    scroll-padding-inline: 22px;
     padding-bottom: 8px;
     margin-inline: -22px;
     padding-inline: 22px;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
   }
-  .day { scroll-snap-align: start; }
+  .day { scroll-snap-align: start; scroll-snap-stop: always; }
 }
 
 @media (max-width: 720px) {
@@ -937,9 +959,10 @@ html[data-theme="dark"] .toast { background: var(--brand); color: #07130d; }
   .stat-row { gap: 8px; }
   .stat { padding: 13px 13px 12px; }
   .day-strip {
-    grid-auto-columns: 62%;
+    grid-auto-columns: 76%;
     margin-inline: -16px;
     padding-inline: 16px;
+    scroll-padding-inline: 16px;
   }
   .band { padding: 24px 20px; margin-bottom: 50px; }
   .page-head { padding: 30px 0 20px; }
