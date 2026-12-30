@@ -18,7 +18,7 @@ const I18N = {
     ctaList: "اختر من القائمة",
     orWord: "أو",
     photoOrList: "اختر من القائمة أدناه",
-    photoPrivacy: "الصورة تذهب إلى خدمة التعرّف فقط، ولا تُخزَّن عندنا ولا عند أي جهة.",
+    photoPrivacy: "الصورة تذهب إلى خدمة التعرّف فقط، ولا نحتفظ بها. الخدمة نفسها قد تستخدم الصور لتحسين نموذجها — راجع شروطها.",
     photoAnalyzing: "جارٍ التعرّف على النبتة…",
     photoSureTitle: "هل هذه النبتة {plant}؟",
     photoSureYes: "نعم، تابع",
@@ -62,7 +62,7 @@ const I18N = {
     missedBody: "كانت الخطة تنص على السقاية في {d}. سجّلها إذا سقيت.",
     wateredToast: "سُجّلت السقاية",
     how6t: "الصورة تتعرّف على النبتة",
-    how6b: "إذا صوّرت نبتتك، تذهب الصورة إلى خدمة التعرّف على النباتات، وتعيد نوع النبتة مع درجة ثقة. وإذا لم تكن الخدمة متأكدة، يقول الموقع ذلك ويحوّلك إلى القائمة — ولا يخمّن. الصورة لا تُخزَّن.",
+    how6b: "إذا صوّرت نبتتك، تذهب الصورة إلى خدمة التعرّف على النباتات، وتعيد نوع النبتة مع درجة ثقة. وإذا لم تكن الخدمة متأكدة، يقول الموقع ذلك ويحوّلك إلى القائمة — ولا يخمّن. نحن لا نحتفظ بالصورة، والخدمة قد تستخدمها لتحسين نموذجها.",
     a6: "حساب الوفّر يبدأ بافتراض أن الأصيص مليء في بداية المدة.",
 
 
@@ -214,7 +214,7 @@ const I18N = {
     ctaList: "Pick from the list",
     orWord: "or",
     photoOrList: "pick from the list below",
-    photoPrivacy: "The photo goes to the recognition service and nowhere else. We do not store it.",
+    photoPrivacy: "The photo goes only to the recognition service, and we do not keep it. The service itself may use images to improve its model — check its terms.",
     photoAnalyzing: "Identifying the plant…",
     photoSureTitle: "Is this {plant}?",
     photoSureYes: "Yes, continue",
@@ -258,7 +258,7 @@ const I18N = {
     missedBody: "The plan said to water on {d}. Log it if you did.",
     wateredToast: "Watering logged",
     how6t: "The photo identifies the plant",
-    how6b: "If you photograph your plant, the photo goes to a plant-recognition service that returns the plant type with a confidence level. If it isn't sure, the site says so and sends you to the list — it never guesses. The photo is not stored.",
+    how6b: "If you photograph your plant, the photo goes to a plant-recognition service that returns the plant type with a confidence level. If it isn't sure, the site says so and sends you to the list — it never guesses. We do not keep the photo; the service may use it to improve its model.",
     a6: "The savings figure starts from a full pot.",
 
 

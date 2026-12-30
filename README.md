@@ -48,9 +48,10 @@ rain is 80% of what falls, and this is an estimate — no sensors, no direct mea
   `past_days=28&forecast_days=7` in a single call.
 - If the forecast cannot be reached, the site switches to a manual mode (hot and dry / mild /
   rainy) and says so plainly instead of pretending.
-- Plant identification from a photo is wired to a Cloudflare Worker route that calls a Gemini
-  vision model. If the route is unreachable, or the model is not sure, the site says so and
-  falls back to the plant list. The photo is not stored.
+- Plant identification from a photo goes to a Cloudflare Worker that calls a Gemini vision model
+  and answers only from the site's own list of 12 plants, or says it is not sure. If the route is
+  unreachable, or the model is not sure, the site says so and falls back to the list. The Worker
+  keeps nothing; the model provider may use images to improve its own service.
 
 ## Running it
 
