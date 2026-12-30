@@ -905,10 +905,11 @@ html[data-theme="dark"] .toast { background: var(--brand); color: #07130d; }
 
 @media (max-width: 720px) {
   body { font-size: 16px; }
-  .brand-sub { display: none; }
+  .brand-sub, .brand-text { display: none; }
+  .brand { margin-inline-end: 6px; }
   .nav-inner { gap: 8px; padding: 10px 16px; }
   .nav-links { gap: 0; }
-  .nav-links a { padding: 8px 9px; font-size: 13.5px; }
+  .nav-links a { padding: 8px 8px; font-size: 13px; white-space: nowrap; }
   .nav-links a.is-active::after { inset-inline: 9px; }
   .wrap { padding-inline: 16px; }
   .hero { padding-top: 30px; }
