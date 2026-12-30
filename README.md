@@ -72,7 +72,10 @@ js/data.js        plants, pots, soils, places, cities, model constants, API endp
 js/model.js       the water balance, the forecast fetch, number formatting
 js/i18n.js        every string, Arabic and English
 js/app.js         screens, wizard, photo step, savings, saved plants
-assets/           logo, app icons, self-hosted IBM Plex Sans Arabic (SIL OFL)
+assets/logo-wide.png, logo-wide-dark.png   the logo, light theme and dark theme
+assets/logo-tile.png                      the square mark used as the app icon
+assets/icons/                             favicon and app icons
+assets/fonts/                             IBM Plex Sans Arabic, self-hosted (SIL OFL)
 ```
 
 ## Credit

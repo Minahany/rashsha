@@ -5,28 +5,28 @@
 
 @font-face {
   font-family: "PlexArabic";
-  src: url("../assets/fonts/plex-arabic-400-arabic.woff2") format("woff2");
+  src: url("../assets/fonts/plex-arabic-regular.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E;
 }
 @font-face {
   font-family: "PlexArabic";
-  src: url("../assets/fonts/plex-arabic-400-latin.woff2") format("woff2");
+  src: url("../assets/fonts/plex-arabic-regular-latin.woff2") format("woff2");
   font-weight: 400;
   font-display: swap;
   unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
 }
 @font-face {
   font-family: "PlexArabic";
-  src: url("../assets/fonts/plex-arabic-600-arabic.woff2") format("woff2");
+  src: url("../assets/fonts/plex-arabic-semibold.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
   unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF, U+200C-200E;
 }
 @font-face {
   font-family: "PlexArabic";
-  src: url("../assets/fonts/plex-arabic-600-latin.woff2") format("woff2");
+  src: url("../assets/fonts/plex-arabic-semibold-latin.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
   unicode-range: U+0000-00FF, U+2000-206F, U+20AC, U+2212;
