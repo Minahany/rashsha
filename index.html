@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رشّة — اعرف امتى تسقي نبتتك، وبكام</title>
+<meta name="description" content="رشّة بتحسب خطة سقي لنبتتك على ٧ أيام من توقعات الطقس الحقيقية: كل يوم تسقي ولا لأ، وكام لتر، وكام لتر مياه بتوفر على مدى ٤ أسابيع.">
+<meta name="theme-color" content="#111315">
+<meta property="og:title" content="رشّة — اعرف امتى تسقي نبتتك، وبكام">
+<meta property="og:description" content="خطة سقي ٧ أيام من توقعات الطقس الحقيقية، مع الأرقام اللي بنحسب بيها ظاهرة.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/plex-arabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">تخطي للمحتوى</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2c3.6 4 6 6.9 6 9.6a6 6 0 1 1-12 0c0-2.7 2.4-5.6 6-9.6Z"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 20c0-8 5-13 16-14 1 11-4 16-12 16H4Z"/><path d="M4.5 19.5C8 16 11.5 13 16 11"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2Z"/></symbol>
+  <symbol id="i-cloud-sun" viewBox="0 0 24 24"><circle cx="8.4" cy="8" r="3"/><path d="M8.4 1.9v1.6M2.3 8h1.6M3.9 3.5l1.1 1.1M12.9 3.5l-1.1 1.1"/><path d="M9 19.6h8.6a3.2 3.2 0 0 0 .3-6.4 4.6 4.6 0 0 0-8.8.6A3 3 0 0 0 9 19.6Z"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19.4h10a3.4 3.4 0 0 0 .3-6.8 5 5 0 0 0-9.5.7A3.1 3.1 0 0 0 7 19.4Z"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15.4h10a3.3 3.3 0 0 0 .3-6.6 4.9 4.9 0 0 0-9.3.7A3 3 0 0 0 7 15.4Z"/><path d="M9 18.6l-.8 2.4M12.4 18.6l-.8 2.4M15.8 18.6l-.8 2.4"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M12 4a2.2 2.2 0 0 1 2.2 2.2v7.5a4.4 4.4 0 1 1-4.4 0V6.2A2.2 2.2 0 0 1 12 4Z"/><path d="M12 10.5v5.8"/></symbol>
+  <symbol id="i-humidity" viewBox="0 0 24 24"><path d="M12 3.4c2.9 3.3 5 5.7 5 7.9a5 5 0 1 1-10 0c0-2.2 2.1-4.6 5-7.9Z"/><path d="M9.6 13.6a2.6 2.6 0 0 0 2.4 2.4"/></symbol>
+  <symbol id="i-pot" viewBox="0 0 24 24"><path d="M5.4 9.5h13.2l-1.3 9.2a2 2 0 0 1-2 1.7H8.7a2 2 0 0 1-2-1.7L5.4 9.5Z"/><path d="M4.4 9.5h15.2"/><path d="M12 9.5c0-3 1.6-5 4-5.6"/></symbol>
+  <symbol id="i-soil" viewBox="0 0 24 24"><path d="M3 14.5h18M5 19.5h14"/><path d="M12 12.5c0-3 1.8-5.2 4.6-6"/><path d="M12 12.5c0-2.4-1.5-4.4-3.8-5.2"/></symbol>
+  <symbol id="i-indoor" viewBox="0 0 24 24"><path d="M4 10.6 12 4l8 6.6"/><path d="M6.2 12.4V20h11.6v-7.6"/><path d="M10.2 20v-4.4h3.6V20"/></symbol>
+  <symbol id="i-outdoor" viewBox="0 0 24 24"><circle cx="12" cy="9" r="3.2"/><path d="M12 2.4v1.8M4.4 9H2.6M21.4 9h-1.8M6.6 3.6 5.3 4.9M17.4 3.6l1.3 1.3"/><path d="M3.5 19.6h17M8 15.6h8l1 4H7l1-4Z"/></symbol>
+  <symbol id="i-city" viewBox="0 0 24 24"><path d="M4 20V9.6l5-2.4v12.8"/><path d="M9 20V5l6 3.2V20"/><path d="M15 20V11l5 2.4V20"/><path d="M2.6 20h18.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.8 12.6l4.4 4.4L19.2 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.8 7.2h14.4M9.4 7.2V4.8h5.2v2.4"/><path d="M6.6 7.2 7.6 20h8.8l1-12.8"/><path d="M10.4 11v5.4M13.6 11v5.4"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.4V4.6M4 19.4h16"/><path d="M8 16v-4.4M12.4 16V8M16.8 16v-6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M12 11v5.4M12 7.8v.6"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M3.6 12h16.8"/><path d="M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6S14.4 18.2 12 20.6C9.6 18.2 8.4 15.3 8.4 12S9.6 5.8 12 3.4Z"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.4 8.6h3.1l1.4-2.2h8.2l1.4 2.2h3.1v10.2H3.4Z"/><circle cx="12" cy="13.4" r="3.4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.6 21 20H3L12 3.6Z"/><path d="M12 9.6v4.6M12 17.1v.5"/></symbol>
+  <symbol id="i-p-cactus" viewBox="0 0 24 24"><path d="M12 21V7.6a2.4 2.4 0 0 1 4.8 0V12"/><path d="M12 13.4H9.6a2.2 2.2 0 0 1-2.2-2.2V9"/><path d="M8.4 21h7.2"/></symbol>
+  <symbol id="i-p-succulent" viewBox="0 0 24 24"><path d="M12 20V11"/><path d="M12 12.6c-2.8 0-4.6-1.8-4.6-4.4 2.6-.4 4.6 1.4 4.6 4.4Z"/><path d="M12 12.6c2.8 0 4.6-1.8 4.6-4.4-2.6-.4-4.6 1.4-4.6 4.4Z"/><path d="M12 11c0-2.4 1.2-4 3-4.6.4 2.6-.8 4.4-3 4.6Z"/><path d="M8.6 20h6.8"/></symbol>
+  <symbol id="i-p-foliage" viewBox="0 0 24 24"><path d="M12 20V9"/><path d="M12 12.6C9 12.6 7 10.8 7 7.6c3-.2 5 1.8 5 5Z"/><path d="M12 11.4c0-3.2 2-5.2 5-5.4.2 3.2-1.8 5.4-5 5.4Z"/><path d="M8.6 20h6.8"/></symbol>
+  <symbol id="i-p-herb" viewBox="0 0 24 24"><path d="M12 20V6"/><path d="M12 10.4 8 8.2M12 13.4 8.4 11.6M12 10.4l4-2.2M12 13.4l3.6-1.8M12 8.2V4.6"/><path d="M8.4 20h7.2"/></symbol>
+  <symbol id="i-p-flower" viewBox="0 0 24 24"><circle cx="12" cy="7.4" r="2.2"/><path d="M12 9.6v3"/><path d="M9.2 6.4C9.2 4.4 10.4 3 12 3s2.8 1.4 2.8 3.4"/><path d="M12 12.6c-2.4 0-4 1.4-4 3.4 2.6.6 4-1 4-3.4Z"/><path d="M12 12.6c2.4 0 4 1.4 4 3.4-2.6.6-4-1-4-3.4Z"/><path d="M8.4 20h7.2"/></symbol>
+  <symbol id="i-p-fruit" viewBox="0 0 24 24"><circle cx="12" cy="14.4" r="5"/><path d="M12 9.4V6.6"/><path d="M12 6.6c1.8-2 3.8-2.4 5.6-1.6-.6 2.2-2.6 3.2-5.6 1.6Z"/><path d="M8.6 20.4h6.8"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#/home" aria-label="رشّة">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3.4c5.1 5.7 8.6 9.8 8.6 13.7a8.6 8.6 0 0 1-17.2 0C7.4 13.2 10.9 9.1 16 3.4Z" fill="currentColor"/>
+        <path d="M16 21.4c0-3.6 2.1-6.2 5.4-7.1" fill="none" stroke="var(--brand-cut)" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M16 21.4c-1.9-.6-3-2-3.4-4" fill="none" stroke="var(--brand-cut)" stroke-width="2.1" stroke-linecap="round"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-name" data-i18n="brand">رشّة</span>
+        <span class="brand-sub" data-i18n="brandSub">سقاية بالحساب</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="main">
+      <a href="#/plan" data-nav="plan" data-i18n="navPlan">خطة</a>
+      <a href="#/garden" data-nav="garden"><span data-i18n="navGarden">نباتاتي</span><span class="nav-count" id="navCount">0</span></a>
+      <a href="#/savings" data-nav="savings" data-i18n="navSavings">الوفّر</a>
+      <a href="#/how" data-nav="how" data-i18n="navHow">الحساب</a>
+    </nav>
+
+    <div class="nav-tools">
+      <button class="pill" id="langBtn" type="button" aria-label="Switch language">
+        <svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span id="langLabel">EN</span>
+      </button>
+      <button class="pill pill-icon" id="themeBtn" type="button" aria-label="Theme">
+        <svg class="ico" id="themeIco" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= HOME ================= -->
+  <section class="view view-home" id="view-home" data-view="home">
+    <div class="wrap hero">
+      <div class="hero-copy reveal">
+        <span class="eyebrow"><span class="dot"></span><span data-i18n="heroEyebrow">توقعات طقس حقيقية · 7 أيام</span></span>
+        <h1 data-i18n="heroTitle">اعرف امتى تسقي نبتتك.<br>وبكام بالظبط.</h1>
+        <p class="lede" data-i18n="heroLede">رشّة بتحسب احتياج النبتة للمياه يوم بيوم من حرارة المدينة ورطوبتها ومطرها، وتحسبها كمان مع حجم الأصيص ونوع التربة. النتيجة: خطة سقي، ورقم واضح للمياه اللي بتوفرها.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#/plan?photo=1" id="heroPhoto"><svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><span data-i18n="ctaPhoto">صوّر نباتك</span></a>
+          <a class="btn btn-ghost" href="#/plan" data-i18n="ctaList">اختار من القائمة</a>
+        </div>
+        <ul class="hero-facts">
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fact1">من غير حساب ولا تسجيل</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fact2">الأرقام كلها ظاهرة</span></li>
+          <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="fact3">بيشتغل من غير إنترنت</span></li>
+        </ul>
+      </div>
+
+      <aside class="hero-card reveal" aria-live="polite">
+        <div class="hc-head">
+          <div>
+            <p class="hc-city" id="homeCity">القاهرة</p>
+            <p class="hc-sub" data-i18n="hcSub">توقعات الأسبوع</p>
+          </div>
+          <span class="mode-chip" id="homeMode" data-mode="loading"><span data-i18n="loading">بيحمّل…</span></span>
+        </div>
+        <div class="ribbon" id="homeRibbon" aria-hidden="true"></div>
+        <div class="hc-foot">
+          <div class="hc-num"><span id="homeSave">—</span><small data-i18n="hcSaveUnit">أيام سقاية الأسبوع ده</small></div>
+          <p class="hc-note" data-i18n="hcNote">مونستيرا في أصيص 5 لتر، جوه البيت.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="wrap">
+      <div class="feature-grid">
+        <article class="feature reveal">
+          <svg class="ico feature-ico" aria-hidden="true"><use href="#i-cloud-sun"/></svg>
+          <h3 data-i18n="f1t">بيقرا الطقس الحقيقي</h3>
+          <p data-i18n="f1b">حرارة ومطر ورطوبة لسبعة أيام قدام، من توقعات مفتوحة لكل مدينة.</p>
+        </article>
+        <article class="feature reveal">
+          <svg class="ico feature-ico" aria-hidden="true"><use href="#i-chart"/></svg>
+          <h3 data-i18n="f2t">حساب مياه مكشوف</h3>
+          <p data-i18n="f2b">معادلة توازن مياه بسيطة: بخر، مطر، سعة الأصيص، ونسبة استنزاف مسموح بها. كل مدخل ظاهر.</p>
+        </article>
+        <article class="feature reveal">
+          <svg class="ico feature-ico" aria-hidden="true"><use href="#i-leaf"/></svg>
+          <h3 data-i18n="f3t">نباتاتك محفوظة عندك</h3>
+          <p data-i18n="f3b">كل نبتة وخططتها بتتسجل في متصفحك. مفيش حساب، ومفيش بيانات بتطلع من جهازك.</p>
+        </article>
+      </div>
+
+      <section class="band reveal">
+        <div class="band-txt">
+          <h2 data-i18n="bandTitle">المياه اللي بتوفرها مش تقدير كلامي.</h2>
+          <p data-i18n="bandBody">خط الأساس هو تعويض البخر كل يوم. رشّة بتستغل المطر وسعة الأصيص، وبتسقي بس لما النبتة فعلًا محتاجة — والفرق بين الرقمين هو اللي بتشوفه على مدى ٤ أسابيع.</p>
+        </div>
+        <div class="band-stat">
+          <span class="band-num">ET₀</span>
+          <small data-i18n="bandStatNote">البخر المرجعي: بنحسبه لكل يوم ولكل مدينة، مش رقم ثابت.</small>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= PLAN ================= -->
+  <section class="view" id="view-plan" data-view="plan" hidden>
+    <div class="wrap">
+      <header class="page-head reveal">
+        <h1 data-i18n="planTitle">خطة سقي جديدة</h1>
+        <p data-i18n="planLede">أربع خطوات، وبتطلع خطة 7 أيام بالأرقام.</p>
+      </header>
+
+      <form class="wizard" id="wizard" autocomplete="off">
+        <ol class="steps" id="steps">
+          <li class="step" data-step-dot="1"><span>1</span><em data-i18n="stepPlant">النبتة</em></li>
+          <li class="step" data-step-dot="2"><span>2</span><em data-i18n="stepPot">الأصيص</em></li>
+          <li class="step" data-step-dot="3"><span>3</span><em data-i18n="stepSoil">التربة</em></li>
+          <li class="step" data-step-dot="4"><span>4</span><em data-i18n="stepPlace">المكان</em></li>
+        </ol>
+
+        <div class="wizard-body">
+          <fieldset class="pane" data-pane="1">
+            <legend class="sr" data-i18n="stepPlant">النبتة</legend>
+
+            <div class="photo-box" id="photoBox">
+              <div class="photo-actions">
+                <button class="btn btn-primary" id="photoBtn" type="button">
+                  <svg class="ico" aria-hidden="true"><use href="#i-camera"/></svg><span data-i18n="ctaPhoto">صوّر نباتك</span>
+                </button>
+                <span class="or" data-i18n="orWord">أو</span>
+                <span class="photo-hint" data-i18n="photoOrList">اختار من القائمة تحت</span>
+              </div>
+              <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+              <div class="photo-state" id="photoState" hidden></div>
+              <p class="hint" data-i18n="photoPrivacy">الصورة بتروح للموديل وبس، ومش بتتخزن عندنا ولا عند أي حد.</p>
+            </div>
+
+            <div class="plant-grid" id="plantGrid"></div>
+          </fieldset>
+
+          <fieldset class="pane" data-pane="2" hidden>
+            <legend class="sr" data-i18n="stepPot">الأصيص</legend>
+            <div class="opt-grid" id="potGrid"></div>
+            <p class="hint" data-i18n="potHint">حجم الأصيص بيحدد قد إيه تربة تحمل مياه. كل ما الأصيص أصغر، كل ما المية بتنفد أسرع.</p>
+          </fieldset>
+
+          <fieldset class="pane" data-pane="3" hidden>
+            <legend class="sr" data-i18n="stepSoil">التربة</legend>
+            <div class="opt-grid" id="soilGrid"></div>
+            <p class="hint" data-i18n="soilHint">كل تربة بتحتفظ بنسبة مختلفة من حجمها. دي نسبة المياه المتاحة للنبتة، مش كل حجم الأصيص.</p>
+          </fieldset>
+
+          <fieldset class="pane" data-pane="4" hidden>
+            <legend class="sr" data-i18n="stepPlace">المكان</legend>
+            <div class="opt-grid opt-grid-2" id="placeGrid"></div>
+            <label class="field">
+              <span class="field-label" data-i18n="cityLabel">المدينة</span>
+              <div class="select-wrap">
+                <select id="citySelect"></select>
+              </div>
+            </label>
+            <p class="hint" data-i18n="cityHint">المدينة بتحدد الإحداثيات اللي بنجيب بيها توقعات الطقس.</p>
+          </fieldset>
+        </div>
+
+        <div class="wizard-foot">
+          <button class="btn btn-ghost" type="button" id="backBtn" hidden><span data-i18n="back">السابق</span></button>
+          <div class="wizard-spacer"></div>
+          <button class="btn btn-primary" type="button" id="nextBtn"><span data-i18n="next">التالي</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <button class="btn btn-primary" type="button" id="calcBtn" hidden><span data-i18n="calc">احسب الخطة</span><svg class="ico" aria-hidden="true"><use href="#i-drop"/></svg></button>
+        </div>
+      </form>
+
+      <div class="error-box" id="planError" hidden></div>
+
+      <section class="results" id="results" hidden aria-live="polite">
+        <header class="res-head">
+          <div>
+            <h2 id="resTitle">—</h2>
+            <p id="resSub" class="muted">—</p>
+          </div>
+          <span class="mode-chip" id="resMode" data-mode="live"></span>
+        </header>
+
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-num" id="statWater">—</span>
+            <span class="stat-label" data-i18n="statWater">لتر محتاجة الأسبوع ده</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statDays">—</span>
+            <span class="stat-label" data-i18n="statDays">أيام سقاية</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statNext">—</span>
+            <span class="stat-label" data-i18n="statNext">السقاية الجاية</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statCap">—</span>
+            <span class="stat-label" data-i18n="statCap">سعة الأصيص</span>
+          </div>
+        </div>
+
+        <div class="day-strip" id="dayStrip"></div>
+        <div class="day-detail" id="dayDetail" hidden aria-live="polite"></div>
+
+        <div class="res-actions">
+          <button class="btn btn-primary" type="button" id="saveBtn"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span data-i18n="savePlant">احفظ النبتة</span></button>
+          <button class="btn btn-ghost" type="button" id="restartBtn" data-i18n="restart">خطة تانية</button>
+        </div>
+
+        <details class="math" id="mathBox">
+          <summary><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span data-i18n="mathSummary">الأرقام اللي بنحسب بيها</span></summary>
+          <div class="math-inner">
+            <div class="math-formulas">
+              <p><b data-i18n="mEt0">البخر المرجعي (ET₀)</b> <code>0.0023 × Ra × (Tmean + 17.8) × √(Tmax − Tmin)</code></p>
+              <p><b data-i18n="mCrop">احتياج النبتة اليومي</b> <code>ET₀ × Kc × Kplace × Khum</code></p>
+              <p><b data-i18n="mArea">مساحة سطح الأصيص</b> <code>π r²</code> <span data-i18n="mAreaNote">بافتراض ارتفاع ≈ قطرين</span></p>
+              <p><b data-i18n="mCap">سعة المياه في الأصيص</b> <code>Vpot × soil fraction</code></p>
+              <p><b data-i18n="mTrig">قرار السقاية</b> <code data-i18n="mTrigF">نسقي لما الاستنزاف يعدّي 50% من السعة</code></p>
+            </div>
+            <div class="table-wrap">
+              <table class="math-table" id="mathTable"></table>
+            </div>
+            <p class="foot-note" data-i18n="mathNote">الأرقام تقديرية ومبنية على معادلة FAO-56 المبسّطة (Hargreaves). مفيش حساسات ولا قياس مباشر — استخدمها كدليل، وعدّلها لو نبتتك بتتصرف غير كده.</p>
+          </div>
+        </details>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= SAVINGS ================= -->
+  <section class="view" id="view-savings" data-view="savings" hidden>
+    <div class="wrap">
+      <header class="page-head reveal">
+        <h1 data-i18n="savingsTitle">الوفّر</h1>
+        <p data-i18n="savingsLede">آخر ٢٨ يوم من الطقس الحقيقي في مدينتك: كام لتر كانت النبتة محتاجة فعلًا، وكام لتر كنت هتصب لو سقيت كل يوم.</p>
+      </header>
+
+      <div class="mini-form" id="savingsForm">
+        <label class="mini-field">
+          <span data-i18n="stepPlant">النبتة</span>
+          <select id="svPlant"></select>
+        </label>
+        <label class="mini-field">
+          <span data-i18n="stepPot">الأصيص</span>
+          <select id="svPot"></select>
+        </label>
+        <label class="mini-field">
+          <span data-i18n="stepSoil">التربة</span>
+          <select id="svSoil"></select>
+        </label>
+        <label class="mini-field">
+          <span data-i18n="stepPlace">المكان</span>
+          <select id="svPlace"></select>
+        </label>
+        <label class="mini-field">
+          <span data-i18n="cityLabel">المدينة</span>
+          <select id="svCity"></select>
+        </label>
+      </div>
+
+      <div class="error-box" id="svError" hidden></div>
+
+      <section class="savings-out" id="savingsOut" hidden aria-live="polite">
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-num" id="svBaseline">—</span>
+            <span class="stat-label" data-i18n="svBaseline">خط الأساس · سقاية كل يوم</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="svPlan">—</span>
+            <span class="stat-label" data-i18n="svPlan">خطة رشّة</span>
+          </div>
+          <div class="stat stat-good">
+            <span class="stat-num" id="svSaved">—</span>
+            <span class="stat-label" data-i18n="svSaved">الفرق (لتر)</span>
+          </div>
+          <div class="stat stat-good">
+            <span class="stat-num" id="svPct">—</span>
+            <span class="stat-label" data-i18n="svPct">نسبة التوفير</span>
+          </div>
+        </div>
+
+        <figure class="chart-figure">
+          <figcaption class="chart-title" data-i18n="chartTitle">٤ أسابيع: المياه المصبوبة مقابل خطة رشّة</figcaption>
+          <div class="chart" id="svChart"></div>
+          <div class="legend">
+            <span class="lg"><i class="lg-a"></i><span data-i18n="legendBaseline">سقاية كل يوم</span></span>
+            <span class="lg"><i class="lg-b"></i><span data-i18n="legendPlan">خطة رشّة</span></span>
+          </div>
+        </figure>
+
+        <div class="assume-inline">
+          <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+          <p data-i18n="svAssumption">المقارنة دي مقابل سقاية كل يوم باحتياج النبتة نفسه، من غير رصيد مطر ومن غير سعة الأصيص. الفرق اللي بتشوفه مصدره حاجتين: المطر اللي الأصيص استفاد بيه، والمياه اللي فضلت في التربة بدل ما تتصرف. الأصيص بيفترض إنه بيبدأ مليان.</p>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <!-- ================= GARDEN ================= -->
+  <section class="view" id="view-garden" data-view="garden" hidden>
+    <div class="wrap">
+      <header class="page-head reveal">
+        <h1 data-i18n="gardenTitle">نباتاتي</h1>
+        <p data-i18n="gardenLede">كل نبتة وخططتها محفوظة في المتصفح ده.</p>
+      </header>
+      <div class="garden-grid" id="gardenGrid"></div>
+      <div class="empty" id="gardenEmpty" hidden>
+        <svg class="ico empty-ico" aria-hidden="true"><use href="#i-pot"/></svg>
+        <h2 data-i18n="emptyTitle">لسه مفيش نباتات</h2>
+        <p data-i18n="emptyBody">اعمل أول خطة، وهتتحفظ هنا على طول.</p>
+        <a class="btn btn-primary" href="#/plan"><span data-i18n="ctaList">اختار من القائمة</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section class="view" id="view-how" data-view="how" hidden>
+    <div class="wrap">
+      <header class="page-head reveal">
+        <h1 data-i18n="howTitle">إزاي رشّة بتحسب</h1>
+        <p data-i18n="howLede">مفيش صندوق أسود. دي الخطوات بالترتيب، والأرقام اللي بتدخل الحساب.</p>
+      </header>
+
+      <ol class="how-list">
+        <li class="reveal">
+          <span class="how-num">1</span>
+          <div>
+            <h3 data-i18n="how1t">بنجيب الطقس الحقيقي</h3>
+            <p data-i18n="how1b">سبعة أيام جاية و٢٨ يوم فاتوا: أعلى وأقل حرارة، مجموع المطر، ومتوسط الرطوبة. المصدر Open-Meteo، بيانات مفتوحة من غير مفتاح.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="how-num">2</span>
+          <div>
+            <h3 data-i18n="how2t">بنحوّل الطقس لاحتياج مياه</h3>
+            <p data-i18n="how2b">معادلة Hargreaves بتحسب البخر المرجعي من الحرارة والإحداثيات، وبعدها بنضربها في معامل النبتة ومعامل المكان (جوه أو بره) ومعامل الرطوبة.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="how-num">3</span>
+          <div>
+            <h3 data-i18n="how3t">بنحوّل الاحتياج لتر</h3>
+            <p data-i18n="how3b">من حجم الأصيص بنطلع مساحة سطحه، والمليمتر على متر مربع = لتر. يعني الاحتياج بالمليمتر بيتحوّل لرقم لتر تقدر تقيسه بكوباية.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="how-num">4</span>
+          <div>
+            <h3 data-i18n="how4t">بنشوف التربة إمتى بتنفد</h3>
+            <p data-i18n="how4b">التربة بتحتفظ بنسبة من حجمها. بنخصم كل يوم البخر ونزوّد المطر، ولما الاستنزاف يعدّي نص السعة بنسقي لحد ما نرجّعها مليانة.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="how-num">5</span>
+          <div>
+            <h3 data-i18n="how5t">بنقارن بسقاية كل يوم</h3>
+            <p data-i18n="how5b">على ٢٨ يوم، بنقارن المياه اللي خطة رشّة بتحتاجها بالمياه اللي سقاية كل يوم كانت هتصبها. الفرق هو المياه المتوفرة.</p>
+          </div>
+        </li>
+        <li class="reveal">
+          <span class="how-num">6</span>
+          <div>
+            <h3 data-i18n="how6t">الصورة بتتعرّف عليها</h3>
+            <p data-i18n="how6b">لو صوّرت نبتتك، الصورة بتروح لموديل رؤية ويرجّع نوع النبتة مع درجة ثقة. لو مش متأكد، الموقع بيقول كده وبيحوّلك للقائمة — مش بيخمّن. الصورة مش بتتخزن.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="assume reveal">
+        <h2 data-i18n="assumeTitle">افتراضات لازم تعرفها</h2>
+        <ul>
+          <li data-i18n="a1">شكل الأصيص بافتراض أسطوانة ارتفاعها ضعف نصف قطرها.</li>
+          <li data-i18n="a2">نسبة التربة هي المياه المتاحة للنبتة، مش كل حجم الأصيص.</li>
+          <li data-i18n="a3">نسبة الاستنزاف المسموح بها 50%، ومطر فعّال 80% من المسجّل.</li>
+          <li data-i18n="a4">لو الطقس مش متاح، بندخل وضع يدوي بثلاث حالات (حار / معتدل / مطر) وبنقولها لك صريحة.</li>
+          <li data-i18n="a5">النموذج مش بديل عن لمس التربة بإيدك — لو التربة ناشفة على عمق صباع، اسقي.</li>
+          <li data-i18n="a6">حساب الوفّر بيبدأ بافتراض إن الأصيص مليان في أول المدة.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-inner">
+    <div class="foot-brand">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3.4c5.1 5.7 8.6 9.8 8.6 13.7a8.6 8.6 0 0 1-17.2 0C7.4 13.2 10.9 9.1 16 3.4Z" fill="currentColor"/>
+      </svg>
+      <div>
+        <p class="foot-name" data-i18n="brand">رشّة</p>
+        <p class="foot-credit" data-i18n="credit">مينا هاني — المالك والمطوّر. الموقع نموذج توضيحي للفكرة، واتستخدمت فيه أدوات ذكاء اصطناعي للمساعدة.</p>
+      </div>
+    </div>
+    <div class="foot-meta">
+      <p><span data-i18n="footData">بيانات الطقس:</span> <bdi dir="ltr">Open-Meteo</bdi></p>
+      <p><span data-i18n="footStore">التخزين: متصفحك فقط</span> <bdi dir="ltr">(localStorage)</bdi></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/model.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
