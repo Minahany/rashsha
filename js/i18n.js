@@ -77,6 +77,9 @@ const I18N = {
     hcSub: "توقعات الأسبوع · احتياج المياه يوميًا بالملّي",
     hcSaveUnit: "لتر تحتاجها هذا الأسبوع · مثال",
     hcNote: "مونستيرا في أصيص 5 لتر، داخل البيت.",
+    ribbonScale: "ارتفاع العمود نسبي لأعلى يوم في الأسبوع — القيم بالملّي في اليوم",
+    svPeriod: "الأرقام في الصفحة دي لآخر 28 يوم فاتوا. خطة الأسبوع في صفحة «خطة» بتتكلم عن 7 أيام من النهاردة — الفترتين مختلفتين.",
+    svHundred: "النسبة 100% معناها إن الأصيص لوحده كفى المدة كلها: التربة شالت احتياج الشهر كله، فما فيش ولا لتر اتصب. الرقم مش خطأ حسابي.",
     loading: "جارٍ التحميل…",
 
     f1t: "يقرأ الطقس الحقيقي",
@@ -270,6 +273,9 @@ const I18N = {
     hcSub: "This week · daily water need in ml",
     hcSaveUnit: "litres needed this week · example",
     hcNote: "Monstera, 5 L pot, indoors.",
+    ribbonScale: "Bar height is relative to the highest day this week — the values are millilitres per day",
+    svPeriod: "Every figure on this screen covers the last 28 days. The week plan on the Plan screen covers the next 7 days — two different periods.",
+    svHundred: "100% means the pot alone covered the whole period: the soil held the month's demand, so not a single litre was poured. The number is not a calculation error.",
     loading: "Loading…",
 
     f1t: "It reads the real forecast",

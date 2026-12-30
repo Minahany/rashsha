@@ -675,6 +675,13 @@
       $("#svPct").textContent = Model.pct(plan.totals.savedPct);
 
       renderChart(buckets);
+
+      const hundred = $("#svHundred");
+      if (hundred) {
+        const isHundred = plan.totals.savedPct >= 99;
+        hundred.hidden = !isHundred;
+        if (isHundred) hundred.textContent = t("svHundred");
+      }
       out.hidden = false;
     } catch (err) {
       out.hidden = true;

@@ -75,10 +75,10 @@ const FORECAST_URL = "https://api.open-meteo.com/v1/forecast";
 const FORECAST_PARAMS =
   "daily=temperature_2m_max,temperature_2m_min,precipitation_sum,relative_humidity_2m_mean&past_days=28&forecast_days=7&timezone=auto";
 
-/* مسار التعرف على النبتة من صورة.
-   نفس شكل طلب Fieldline: POST { image, mimeType } → JSON.
-   المسار ده لسه مش منشور — الكود بيقع على القائمة لو مش موجود. */
-const PHOTO_ROUTE = "https://baraka-ai.minahany.workers.dev/rashsha/api/identify";
+/* مسار التعرّف على النبتة من صورة: عامل Cloudflare منشور ومستقل.
+   POST { image, mimeType } → { status, plant, confidence_band, confidence_reason }
+   لو الخدمة مش متاحة أو مش متأكدة، الكود بيرجع للقائمة. */
+const PHOTO_ROUTE = "https://rashsha-ai.minahany.workers.dev/api/identify";
 
 /* افتراضات النموذج — ظاهرة للمستخدم */
 const MODEL = {

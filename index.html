@@ -16,7 +16,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/plex-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plex-arabic-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/styles.css?v=9">
+<link rel="stylesheet" href="css/styles.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="skip">تخطي للمحتوى</a>
@@ -108,6 +108,7 @@
           <span class="mode-chip" id="homeMode" data-mode="loading"><span data-i18n="loading">بيحمّل…</span></span>
         </div>
         <div class="ribbon" id="homeRibbon" aria-hidden="true"></div>
+        <p class="ribbon-scale" data-i18n="ribbonScale">ارتفاع العمود نسبي لأعلى يوم في الأسبوع — القيم بالملّي في اليوم</p>
         <div class="hc-foot">
           <div class="hc-num"><span id="homeSave">—</span><small data-i18n="hcSaveUnit">أيام سقاية الأسبوع ده</small></div>
           <p class="hc-note" data-i18n="hcNote">مونستيرا في أصيص 5 لتر، جوه البيت.</p>
@@ -327,6 +328,9 @@
           </div>
         </div>
 
+        <p class="period-note" data-i18n="svPeriod">الأرقام في الصفحة دي لآخر 28 يوم فاتوا. خطة الأسبوع في صفحة «خطة» بتتكلم عن 7 أيام من النهاردة — الفترتين مختلفتين.</p>
+        <p class="hundred-note" id="svHundred" hidden></p>
+
         <figure class="chart-figure">
           <figcaption class="chart-title" data-i18n="chartTitle">٤ أسابيع: المياه المصبوبة مقابل خطة رشّة</figcaption>
           <div class="chart" id="svChart"></div>
@@ -467,9 +471,9 @@
   </div>
 </footer>
 
-<script src="js/i18n.js?v=9"></script>
-<script src="js/data.js?v=9"></script>
-<script src="js/model.js?v=9"></script>
-<script src="js/app.js?v=9"></script>
+<script src="js/i18n.js?v=10"></script>
+<script src="js/data.js?v=10"></script>
+<script src="js/model.js?v=10"></script>
+<script src="js/app.js?v=10"></script>
 </body>
 </html>
