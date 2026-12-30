@@ -74,8 +74,8 @@ const I18N = {
     fact1: "من غير حساب ولا تسجيل",
     fact2: "الأرقام كلها ظاهرة",
     fact3: "بيشتغل من غير إنترنت",
-    hcSub: "توقعات الأسبوع",
-    hcSaveUnit: "أيام سقاية الأسبوع ده",
+    hcSub: "توقعات الأسبوع · احتياج المياه يوم بيوم بالملّي",
+    hcSaveUnit: "لتر محتاجة الأسبوع ده · مثال",
     hcNote: "مونستيرا في أصيص 5 لتر، جوه البيت.",
     loading: "بيحمّل…",
 
@@ -267,8 +267,8 @@ const I18N = {
     fact1: "No account, no sign-up",
     fact2: "Every number is shown",
     fact3: "Works without a connection",
-    hcSub: "This week's forecast",
-    hcSaveUnit: "watering days this week",
+    hcSub: "This week · daily water need in ml",
+    hcSaveUnit: "litres needed this week · example",
     hcNote: "Monstera, 5 L pot, indoors.",
     loading: "Loading…",
 

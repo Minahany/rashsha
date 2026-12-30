@@ -801,42 +801,46 @@
         { plant: plantById("monstera"), pot: potById("m"), soil: soilById("loam"), place: placeById("indoor"), lat: city.lat },
         forecast
       );
-      $("#homeSave").textContent = String(plan.totals.wateredDays);
+      $("#homeSave").textContent = Model.fmt(plan.totals.waterL);
       chip.dataset.mode = "live";
       chip.textContent = t("modeLive");
+      renderRibbon(forecast, plan.days);
       const note = $(".hc-note");
       if (note) {
+        const perDay = Model.fmt(plan.totals.meanDemand * 1000);
+        const next = plan.nextWater ? dateLabel(plan.nextWater.date) : null;
         note.textContent = state.lang === "ar"
-          ? `مونستيرا في أصيص 5 لتر جوه البيت، ${label(city)}. متوسط احتياج ${Model.fmt(plan.totals.meanDemand * 1000)} مل في اليوم.`
-          : `Monstera, 5 L pot, indoors, ${label(city)}. Average demand ${Model.fmt(plan.totals.meanDemand * 1000)} ml a day.`;
+          ? `مثال: مونستيرا في أصيص 5 لتر جوه البيت، ${label(city)}. بتاخد ${perDay} مل في اليوم، ${next ? `والسقاية الجاية حوالي ${next}` : "ومش محتاجة سقاية الأسبوع ده"}.`
+          : `Example: monstera in a 5 L pot, indoors, ${label(city)}. It takes ${perDay} ml a day; ${next ? `next watering around ${next}` : "no watering needed this week"}.`;
       }
     } catch (err) {
       const days = Model.manualDays(MANUAL_WEATHER[1]);
-      renderRibbon(days);
       const plan = Model.buildPlan(
         { plant: plantById("monstera"), pot: potById("m"), soil: soilById("loam"), place: placeById("indoor"), lat: city.lat },
         days
       );
-      $("#homeSave").textContent = String(plan.totals.wateredDays);
+      renderRibbon(days, plan.days);
+      $("#homeSave").textContent = Model.fmt(plan.totals.waterL);
       chip.dataset.mode = "manual";
       chip.textContent = t("modeManual");
     }
   }
 
-  function renderRibbon(days) {
+  function renderRibbon(days, planDays) {
     const box = $("#homeRibbon");
     box.innerHTML = "";
     const names = t("dayNames");
-    const hi = Math.max(...days.map((d) => d.tmax));
-    const lo = Math.min(...days.map((d) => d.tmax));
-    const span = Math.max(3, hi - lo);
-    days.forEach((d) => {
+    const needs = planDays ? planDays.map((d) => d.demandL) : days.map(() => 1);
+    const max = Math.max(0.0001, ...needs);
+    days.forEach((d, i) => {
+      const need = needs[i] || 0;
       const col = el("div", "rb-col" + (d.rain >= 1 ? " is-rain" : d.tmax >= 32 ? " is-hot" : ""));
-      const h = Math.round(34 + ((d.tmax - lo) / span) * 56);
+      const h = Math.round(16 + (need / max) * 74);
       col.innerHTML = `
-        <span class="rb-val" dir="ltr">${Math.round(d.tmax)}°</span>
+        <span class="rb-val" dir="ltr">${Math.round(need * 1000)}</span>
         <div class="rb-bar" style="height:${h}%"></div>
-        <span class="rb-day">${names[d.date.getDay()]}</span>${d.rain > 0 ? '<span class="rb-rain" aria-hidden="true"></span>' : ""}`;
+        <span class="rb-day">${names[d.date.getDay()]}</span>
+        <span class="rb-temp" dir="ltr">${Math.round(d.tmax)}°</span>`;
       box.appendChild(col);
     });
   }
