@@ -239,8 +239,10 @@
   }
 
   function buildSavingsSelects() {
-    fillSelect($("#svPlant"), PLANTS, label, Math.max(0, PLANTS.findIndex((p) => p.id === state.setup.plantId)));
-    fillSelect($("#svPot"), POTS, (p) => `${label(p)} · ${p.litres} ${state.lang === "ar" ? "لتر" : "L"}`, Math.max(0, POTS.findIndex((p) => p.id === state.setup.potId)));
+    const plantId = state.setup.plantId || "basil";
+    const potId = state.setup.plantId ? state.setup.potId : "s";
+    fillSelect($("#svPlant"), PLANTS, label, Math.max(0, PLANTS.findIndex((p) => p.id === plantId)));
+    fillSelect($("#svPot"), POTS, (p) => `${label(p)} · ${p.litres} ${state.lang === "ar" ? "لتر" : "L"}`, Math.max(0, POTS.findIndex((p) => p.id === potId)));
     fillSelect($("#svSoil"), SOILS, label, Math.max(0, SOILS.findIndex((s) => s.id === state.setup.soilId)));
     fillSelect($("#svPlace"), PLACES, label, Math.max(0, PLACES.findIndex((p) => p.id === state.setup.placeId)));
     fillSelect($("#svCity"), CITIES, label, state.setup.cityIndex);
