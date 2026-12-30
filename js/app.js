@@ -566,7 +566,7 @@
       const res = await fetch(PHOTO_ROUTE, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ image: base64, mimeType: "image/jpeg" })
+        body: JSON.stringify({ image: base64, mimeType: "image/jpeg", lang: state.lang })
       });
       if (!res.ok) throw new Error("http " + res.status);
       const data = await res.json();
